@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>岡崎大智 - 緊急時情報</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F7FA;
+    --card:#FFFFFF;
+    --ink:#1E293B;
+    --muted:#64748B;
+    --blue:#2C5F8A;
+    --blue-light:#E6EFF6;
+    --blue-border:#C9DCEA;
+    --alert:#C0392B;
+    --alert-bg:#FDECEA;
+    --alert-border:#F3C6C0;
+    --calm-bg:#EEF5EC;
+    --calm-border:#CFE5C9;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic Medium","Yu Gothic",Meiryo,system-ui,sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:0 0 48px;}
+
+  /* ヘッダー */
+  header{
+    background:var(--blue);
+    color:#fff;
+    padding:28px 20px 22px;
+    text-align:center;
+  }
+  header .label{
+    font-size:13px;
+    letter-spacing:.12em;
+    opacity:.85;
+    margin:0 0 4px;
+  }
+  header h1{
+    font-family:"Zen Maru Gothic",sans-serif;
+    font-weight:900;
+    font-size:30px;
+    margin:0 0 6px;
+    letter-spacing:.04em;
+  }
+  header .sub{
+    font-family:"Zen Maru Gothic",sans-serif;
+    font-weight:700;
+    font-size:15px;
+    background:rgba(255,255,255,.16);
+    display:inline-block;
+    padding:4px 14px;
+    border-radius:999px;
+  }
+
+  /* 共通カード */
+  section.card{
+    background:var(--card);
+    margin:16px 20px;
+    border-radius:var(--radius);
+    border:1px solid var(--blue-border);
+    overflow:hidden;
+  }
+  .card-inner{padding:18px 20px;}
+  .card-title{
+    font-family:"Zen Maru Gothic",sans-serif;
+    font-weight:700;
+    font-size:15px;
+    color:var(--blue);
+    margin:0 0 10px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .card-title .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--blue);
+    display:inline-block;
+  }
+
+  /* ひとことまとめ */
+  .summary{
+    background:var(--blue-light);
+    border:1px solid var(--blue-border);
+  }
+  .summary ul{margin:0;padding-left:1.2em;}
+  .summary li{font-weight:700;margin:6px 0;}
+
+  /* 連絡先 */
+  .contacts a{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    text-decoration:none;
+    color:var(--ink);
+    background:var(--bg);
+    border:1px solid var(--blue-border);
+    border-radius:10px;
+    padding:12px 14px;
+    margin:8px 0;
+    font-weight:700;
+  }
+  .contacts a .num{color:var(--blue);font-family:"Zen Maru Gothic",sans-serif;}
+  .contacts a .tap{font-size:12px;color:var(--muted);font-weight:500;}
+
+  /* アレルギー */
+  .allergy-box{
+    background:var(--alert-bg);
+    border:1px solid var(--alert-border);
+  }
+  .allergy-box .card-title{color:var(--alert);}
+  .allergy-box .card-title .dot{background:var(--alert);}
+  .allergy-list{
+    display:flex;flex-wrap:wrap;gap:8px;
+    margin-top:4px;
+  }
+  .allergy-list span{
+    background:#fff;
+    border:1px solid var(--alert-border);
+    color:var(--alert);
+    font-weight:700;
+    font-size:14px;
+    padding:6px 12px;
+    border-radius:999px;
+  }
+  .med-note{
+    margin-top:12px;
+    background:#fff;
+    border:1px solid var(--alert-border);
+    border-radius:10px;
+    padding:10px 12px;
+    font-size:14px;
+    font-weight:700;
+  }
+  .med-note .tag{
+    display:inline-block;
+    font-size:11px;
+    font-weight:700;
+    color:var(--alert);
+    background:var(--alert-bg);
+    border-radius:999px;
+    padding:2px 8px;
+    margin-bottom:6px;
+  }
+
+  /* 発作プロトコル */
+  .protocol{
+    background:var(--alert-bg);
+    border:2px solid var(--alert);
+  }
+  .protocol .card-title{color:var(--alert);font-size:17px;}
+  .protocol .card-title .dot{background:var(--alert);}
+  .step{
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+    margin:14px 0;
+  }
+  .step .num{
+    flex:0 0 auto;
+    width:34px;height:34px;
+    border-radius:50%;
+    background:var(--alert);
+    color:#fff;
+    font-family:"Zen Maru Gothic",sans-serif;
+    font-weight:900;
+    font-size:17px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .step p{margin:0;font-weight:700;font-size:15.5px;padding-top:4px;}
+  .protocol-note{
+    margin-top:14px;
+    background:var(--calm-bg);
+    border:1px solid var(--calm-border);
+    border-radius:10px;
+    padding:10px 12px;
+    font-size:13.5px;
+    color:#3A5C36;
+  }
+
+  /* その他注意 */
+  .notes ul{margin:0;padding-left:1.2em;}
+  .notes li{margin:6px 0;}
+
+  /* PINセクション */
+  .pin-area{text-align:center;}
+  .pin-area p.lead{
+    color:var(--muted);
+    font-size:13.5px;
+    margin:0 0 14px;
+  }
+  #pinOpenBtn{
+    width:100%;
+    background:var(--blue);
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    padding:14px;
+    font-family:"Zen Maru Gothic",sans-serif;
+    font-weight:700;
+    font-size:15px;
+    cursor:pointer;
+  }
+  #pinForm{margin-top:14px;}
+  #pinInput{
+    width:100%;
+    font-size:22px;
+    letter-spacing:.5em;
+    text-align:center;
+    padding:12px;
+    border:1px solid var(--blue-border);
+    border-radius:10px;
+    margin-bottom:10px;
+  }
+  #pinSubmit{
+    width:100%;
+    background:var(--ink);
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    padding:12px;
+    font-weight:700;
+    cursor:pointer;
+  }
+  #pinError{
+    color:var(--alert);
+    font-size:13.5px;
+    margin-top:8px;
+    display:none;
+  }
+
+  /* 詳細情報 */
+  #detail{display:none;}
+  #detail h2{
+    font-family:"Zen Maru Gothic",sans-serif;
+    font-size:16px;
+    color:var(--blue);
+    margin:0;
+  }
+  #detail details{
+    border:1px solid var(--blue-border);
+    border-radius:10px;
+    margin:10px 0;
+    background:var(--bg);
+    overflow:hidden;
+  }
+  #detail summary{
+    padding:12px 14px;
+    cursor:pointer;
+    font-family:"Zen Maru Gothic",sans-serif;
+    font-weight:700;
+    font-size:14.5px;
+    color:var(--blue);
+    list-style:none;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  #detail summary::after{
+    content:"▼";
+    font-size:10px;
+    color:var(--muted);
+    transform:rotate(-90deg);
+    transition:transform .15s;
+  }
+  #detail details[open] summary::after{transform:rotate(0deg);}
+  #detail .detail-body{
+    padding:0 16px 14px;
+    font-size:14.5px;
+  }
+  #detail .detail-body p{margin:6px 0;font-weight:700;}
+  #detail .detail-body ul{margin:4px 0;padding-left:1.2em;}
+  #detail .detail-body li{margin:4px 0;}
+  #detail .detail-body .sub{color:var(--muted);font-weight:500;font-size:12.5px;margin-top:2px;}
+
+  footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:11px;
+    padding:20px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="label">EMERGENCY INFORMATION</p>
+    <h1>岡崎 大智</h1>
+    <span class="sub">緊急時情報カード</span>
+  </header>
+
+  <!-- ひとことまとめ -->
+  <section class="card summary">
+    <div class="card-inner">
+      <p class="card-title"><span class="dot"></span>この子について</p>
+      <ul>
+        <li>自閉症・最重度知的障がい・発語なし</li>
+        <li>アレルギーあり(卵・小麦・乳製品・えび・かに)</li>
+        <li>聴覚過敏あり(車のブレーキ音・話し声で賑やかな場所が苦手)</li>
+        <li>言葉での説明は伝わりません。絵カードや実物で伝えてください</li>
+        <li>危険が分からないため、手を引いて安全な場所へ誘導してください</li>
+        <li>絵本やスマホのYouTubeがあれば同じ場所で待てます</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 緊急連絡先 -->
+  <section class="card">
+    <div class="card-inner">
+      <p class="card-title"><span class="dot"></span>緊急連絡先</p>
+      <a href="tel:07026331241">母<span class="num">070-2633-1241<span class="tap">タップで電話</span></span></a>
+      <a href="tel:09089859481">父<span class="num">090-8985-9481<span class="tap">タップで電話</span></span></a>
+      <a href="tel:0739472118">南紀はまゆう支援学校(中1)<span class="num">0739-47-2118<span class="tap">タップで電話</span></span></a>
+    </div>
+  </section>
+
+  <!-- アレルギー -->
+  <section class="card allergy-box">
+    <div class="card-inner">
+      <p class="card-title"><span class="dot"></span>アレルギー(有)</p>
+      <div class="allergy-list">
+        <span>卵</span><span>小麦</span><span>乳製品</span><span>えび</span><span>かに</span>
+      </div>
+      <p class="med-note"><span class="tag">発疹時</span><br>ベタメタゾン錠0.5mgを1錠、りんごジュースに混ぜて飲ませる</p>
+    </div>
+  </section>
+
+  <!-- 発作プロトコル -->
+  <section class="card protocol">
+    <div class="card-inner">
+      <p class="card-title"><span class="dot"></span>てんかん(有) — 強直発作が起きたら</p>
+      <div class="step"><div class="num">1</div><p>すぐ救急車を呼ぶ(119)</p></div>
+      <div class="step"><div class="num">2</div><p>同時に、処方の点鼻薬(ジアゼパム点鼻液)を左右の鼻に1本ずつ(計2本)使用</p></div>
+      <div class="step"><div class="num">3</div><p>救急隊に使用済みの薬の容器を見せる</p></div>
+      <div class="step"><div class="num">4</div><p>保護者への連絡は最後でよい</p></div>
+      <div class="protocol-note">
+        ※笑い発作・ボーッとする発作(欠神発作)は危険なし。見守りのみでOK。
+      </div>
+    </div>
+  </section>
+
+  <!-- その他注意 -->
+  <section class="card notes">
+    <div class="card-inner">
+      <p class="card-title"><span class="dot"></span>その他の注意</p>
+      <ul>
+        <li>ドアが開いていると気づかず外に出てしまう(脱走・飛び出し注意)</li>
+        <li>水(浴槽・プール)に一人で入ってしまう危険あり</li>
+        <li>車・バイクのブレーキ音、子供の高い声でパニックになりやすい</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PIN ゲート -->
+  <section class="card pin-area">
+    <div class="card-inner">
+      <p class="card-title" style="justify-content:center"><span class="dot"></span>詳しい支援情報</p>
+      <p class="lead">日常のお世話・コミュニケーション方法などの詳細は、担当の方のみPINコードでご覧いただけます。</p>
+      <button id="pinOpenBtn" type="button">PINコードを入力して見る</button>
+      <div id="pinForm" style="display:none;">
+        <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
+        <button id="pinSubmit" type="button">確認する</button>
+        <p id="pinError">PINが正しくありません</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 詳細情報(PIN後に表示) -->
+  <div id="detail">
+
+    <section class="card">
+      <div class="card-inner">
+        <h2>1. この子について</h2>
+        <details open>
+          <summary>伝え方・受け取り方の基本</summary>
+          <div class="detail-body">
+            <p>言葉は話せません。伝える時は物を持ってきたり、手を引いて連れて行ったりします(クレーン)。</p>
+            <p>言葉での説明・指示はほぼ伝わりません。絵カードや実物を見せながら短い言葉で伝えてください。</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-inner">
+        <h2>2. 1日の流れ</h2>
+        <details>
+          <summary>ルーティン</summary>
+          <div class="detail-body">
+            <ul>
+              <li>朝起きたらすぐスマホでYouTube・音楽</li>
+              <li>朝食後すぐに排便することが多い</li>
+              <li>帰宅後はYouTubeを見ながらご飯→排便→入浴の流れが多い</li>
+              <li>夜は寝る前にスマホを預かり、歯みがきをして就寝</li>
+              <li>就寝時は真っ暗にする(小さな明かりでもずっと見てしまうため)</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-inner">
+        <h2>3. コミュニケーション</h2>
+        <details>
+          <summary>伝えたい時(本人から)</summary>
+          <div class="detail-body">
+            <p>欲しいものに関連する物を持ってくる</p>
+            <p class="sub">例: ペットボトル→ジュース、しゃもじ→おにぎり</p>
+          </div>
+        </details>
+        <details>
+          <summary>嫌な時</summary>
+          <div class="detail-body">
+            <p>押し返す、フタを閉める、「ウー!」と怒る、座り込む・寝そべる</p>
+          </div>
+        </details>
+        <details>
+          <summary>伝える時(こちらから)</summary>
+          <div class="detail-body">
+            <p>絵カードや実物を見せながら、短い言葉で。</p>
+            <p>言葉だけの説明・注意は伝わりません。怒られている理由も分かりません。</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-inner">
+        <h2>4. 食事</h2>
+        <details>
+          <summary>好きな食べ物・気をつけること</summary>
+          <div class="detail-body">
+            <p>好きな食べ物</p>
+            <p class="sub">おにぎり・パプリカ・りんご・バナナ・100%りんご/ぶどうジュース・グミ・寒天ゼリー</p>
+            <ul>
+              <li>主に米・蒸し野菜・果物(ベジタリアン寄り)</li>
+              <li>肉・チーズ・パスタなど匂いの強いものは苦手</li>
+              <li>手づかみで自分で食べられる</li>
+              <li><strong>窒息に注意</strong>。早食い・詰め込みすぎあり。満腹でも食べ続けることがあるので量を調整</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-inner">
+        <h2>5. 着替え・入浴・トイレ</h2>
+        <details>
+          <summary>介助のポイント</summary>
+          <div class="detail-body">
+            <p>着替え</p>
+            <p class="sub">前後・上下の区別なし。誘導が必要。スマホや本を持っていると集中できない</p>
+            <p>入浴(全介助)</p>
+            <p class="sub">水が好きで一人で入ろうとする危険あり。スマホ・本を浴槽に投げ入れることがある</p>
+            <p>トイレ(全介助・おむつ+パッド)</p>
+            <p class="sub">排便後は座り込んでしまうことがあるので要確認</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-inner">
+        <h2>6. 感覚で気をつけること</h2>
+        <details>
+          <summary>苦手なもの</summary>
+          <div class="detail-body">
+            <ul>
+              <li>聴覚過敏:車・バイクのブレーキ音、子供の高い声が苦手→パニックの原因になりやすい</li>
+              <li>頭を触られるのも苦手。帽子もほとんどかぶれない</li>
+              <li>好きな音楽のヘッドフォンなら少しの間つけられることもある(時々それも嫌がる)</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-inner">
+        <h2>7. パニックになったら</h2>
+        <details>
+          <summary>状況と対応</summary>
+          <div class="detail-body">
+            <p>起きやすい状況</p>
+            <p class="sub">苦手な音(ブレーキ音・子供の高い声)、夕方の眠い時間、頭痛時、寝不足、雨の前後</p>
+            <p>対応</p>
+            <ul>
+              <li>苦手な音から離す・その場を離れる</li>
+              <li>スマホや音の鳴るおもちゃで気をそらす</li>
+              <li>布団をかぶせる、静かな部屋へ移動する</li>
+            </ul>
+            <p class="sub">嫌な音が止まるまで続きます</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-inner">
+        <h2>8. 好きなこと</h2>
+        <details>
+          <summary>気分転換・落ち着くために使えるもの</summary>
+          <div class="detail-body">
+            <ul>
+              <li>スマホでYouTube、好きな本(電車・トーマス・シンカリオン・動物など)</li>
+              <li>ドライブ(特に好き)</li>
+              <li>蒸気機関車・電車・バス、ぐるぐる回るもの(メリーゴーランドなど)</li>
+              <li>大人におんぶしてもらう・追いかけてもらうのも好き</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-inner">
+        <h2>9. 移動・外出</h2>
+        <details>
+          <summary>注意点</summary>
+          <div class="detail-body">
+            <ul>
+              <li>徒歩: 必ず手をつなぐか身体の一部を持つ。突然走り出すことがある</li>
+              <li>自転車: 乗れません</li>
+              <li>バス: 一人では乗れません(介助必要)</li>
+              <li>車: スマホ・飲み物・お弁当があれば長時間でも大丈夫</li>
+              <li><strong>脱走注意!!</strong> ドアが開いていると悪気なく出て行きます。車が通る道でも気づかず歩いてしまいます</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>本人・保護者の許可なく転載・共有はご遠慮ください</footer>
+</div>
+
+<script>
+const PIN_HASH = "2f5101a71d278dda8021bb4a33932a7a95f485683abe774f565c65f171f001f7"; // PIN: 0523
+
+async function sha256(text){
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,"0")).join("");
+}
+
+document.getElementById("pinOpenBtn").addEventListener("click", () => {
+  document.getElementById("pinForm").style.display = "block";
+  document.getElementById("pinOpenBtn").style.display = "none";
+  document.getElementById("pinInput").focus();
+});
+
+async function checkPin(){
+  const val = document.getElementById("pinInput").value;
+  const hash = await sha256(val);
+  if(hash === PIN_HASH){
+    document.getElementById("detail").style.display = "block";
+    document.querySelector(".pin-area").style.display = "none";
+    document.getElementById("detail").scrollIntoView({behavior:"smooth"});
+  }else{
+    document.getElementById("pinError").style.display = "block";
+    document.getElementById("pinInput").value = "";
+    document.getElementById("pinInput").focus();
+  }
+}
+
+document.getElementById("pinSubmit").addEventListener("click", checkPin);
+document.getElementById("pinInput").addEventListener("keydown", (e) => {
+  if(e.key === "Enter") checkPin();
+});
+</script>
+
+</body>
+</html>
